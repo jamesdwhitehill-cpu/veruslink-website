@@ -32,7 +32,7 @@ function isTransient(status) {
  * Send one email. Resolves { ok: true, id } only on a confirmed 2xx.
  * Every attempt is logged with its status and full body.
  */
-async function sendOne({ to, subject, html, idempotencyKey }) {
+async function sendOne({ to, subject, html, idempotencyKey, headers }) {
   const attempts = [];
   for (let i = 0; i <= RETRY_DELAYS_MS.length; i += 1) {
     let status = null;
@@ -47,7 +47,7 @@ async function sendOne({ to, subject, html, idempotencyKey }) {
           // already accepted the message cannot produce a duplicate send.
           'Idempotency-Key': idempotencyKey,
         },
-        body: JSON.stringify({ from: FROM, to, subject, html }),
+        body: JSON.stringify({ from: FROM, to, subject, html, ...(headers ? { headers } : {}) }),
       });
       status = r.status;
       body = await r.json().catch(() => ({ _unparseable: true }));
@@ -124,7 +124,8 @@ function emailHtml({ label, code, viewUrl, unsubUrl }) {
     </div>
     <p style="color:rgba(255,255,255,0.34);font-size:12px;line-height:1.6;margin-top:22px">
       You're receiving this because you subscribed to availability code <b style="color:rgba(255,255,255,0.6)">${esc(code)}</b>.<br>
-      <a href="${esc(unsubUrl)}" style="color:rgba(255,255,255,0.5)">Unsubscribe</a> · Powered by <a href="${SITE}" style="color:rgba(255,255,255,0.5)">VerusLink</a>
+      <a href="${esc(unsubUrl)}" style="color:rgba(255,255,255,0.5)">Unsubscribe</a> · Powered by <a href="${SITE}" style="color:rgba(255,255,255,0.5)">VerusLink</a><br>
+      NB Performance Pty Ltd, trading as VerusLink, ABN 25 675 763 050 · vero@veruslink.au
     </p>
   </div></body></html>`;
 }
@@ -186,6 +187,12 @@ export default async function handler(req, res) {
           to: s.email,
           subject: `${label} updated their availability`,
           html: emailHtml({ label, code, viewUrl, unsubUrl }),
+          // RFC 8058: mail clients show their own unsubscribe button. The POST lands on
+          // api/sync-unsubscribe, which accepts the id from the query string.
+          headers: {
+            'List-Unsubscribe': `<${SITE}/api/sync-unsubscribe?sub=${encodeURIComponent(s.id)}>`,
+            'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+          },
           // Stable per subscriber per change, so a retry cannot double-notify.
           idempotencyKey: `sync-${codeId}-${s.id}`,
         });

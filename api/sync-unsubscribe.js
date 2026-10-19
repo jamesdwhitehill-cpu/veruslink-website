@@ -11,7 +11,8 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Supabase env not configured' });
   }
 
-  const sub = (req.body && req.body.sub || '').toString().trim();
+  // The page posts JSON; mail clients doing one-click unsubscribe (RFC 8058) post a form body to a URL carrying ?sub=.
+  const sub = ((req.body && req.body.sub) || (req.query && req.query.sub) || '').toString().trim();
   // Basic UUID shape guard
   if (!/^[0-9a-fA-F-]{36}$/.test(sub)) return res.status(400).json({ error: 'invalid subscriber id' });
 
