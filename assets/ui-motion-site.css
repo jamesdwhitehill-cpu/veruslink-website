@@ -16,5 +16,4 @@
 .um-copy-ic{display:inline-grid;vertical-align:-3px;width:16px;height:16px;margin-right:8px;}
 .um-copy-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 /* The kit's press transition would replace the site's hover transitions; keep both. */
-.um-press{transition:scale 160ms cubic-bezier(0.23,1,0.32,1),background-color .2s ease,background .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease,box-shadow .2s ease,transform .2s ease;}
 .btn-copy .um-copy-ic{margin-right:8px;}

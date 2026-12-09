@@ -28,6 +28,7 @@
  *   [data-sortable] > [data-id]               drag to reorder (and Alt+Arrow keys); fires "um:reorder"
  *   [data-dropzone]                           file drag-over feedback
  *
+ * CSS knobs: --um-press-scale (0.97 default; 1 turns press off for an element), --um-spot, --um-ind-*, --um-toast-*
  * API: UIMotion.undo({ message, el, onCommit, onUndo, duration })
  *      UIMotion.flip(container, mutate)   UIMotion.slideIn(el, dir)
  *      UIMotion.count(el, to)             UIMotion.morph(el, state)
@@ -66,12 +67,39 @@
     return el.animate(frames, Object.assign({ duration: 320, easing: EASE }, opts || {}));
   }
 
-  /* 01 Button press */
+  /* 01 Button press: WAAPI on the independent scale property, so the site's own transitions
+     (hover colour fades etc.) are never overwritten. */
   var PRESS = 'button, [role="button"], input[type="submit"], input[type="button"], .btn, .button, a[class*="btn"], a[class*="button"], a[class*="cta"]';
   function press(el) {
     if (el.closest('[data-motion="off"]') || !mark(el, 'press')) return;
     el.classList.add('um-press');
   }
+  function pressTo(el, to) {
+    if (!el.animate || reduced()) return;
+    var cur = el._umPress ? parseFloat(getComputedStyle(el).scale) || 1 : 1;
+    if (el._umPress) el._umPress.cancel();
+    el._umPress = el.animate([{ scale: String(cur) }, { scale: String(to) }], { duration: to === 1 ? 220 : 120, easing: EASE, fill: 'forwards' });
+    if (to === 1) el._umPress.onfinish = function () { if (el._umPress) { el._umPress.cancel(); el._umPress = null; } };
+  }
+  function pressTarget(e) {
+    var el = e.target && e.target.closest && e.target.closest('.um-press');
+    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return null;
+    return el;
+  }
+  var pressed = null;
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    var el = pressTarget(e); if (!el) return;
+    // Sites tune or switch off the press per element in CSS: --um-press-scale: 0.95 / 1 (off).
+    var s = parseFloat(getComputedStyle(el).getPropertyValue('--um-press-scale'));
+    if (isNaN(s)) s = 0.97;
+    if (s >= 1) return;
+    pressed = el; pressTo(el, s);
+  }, true);
+  function release() { if (pressed) { pressTo(pressed, 1); pressed = null; } }
+  document.addEventListener('pointerup', release, true);
+  document.addEventListener('pointercancel', release, true);
+  document.addEventListener('pointerout', function (e) { if (pressed && e.target === pressed && !pressed.contains(e.relatedTarget)) release(); }, true);
 
   /* 02 Tab indicator + 09 slide direction for tab panels */
   function tabItems(c) {
@@ -259,22 +287,28 @@
     });
   }
 
-  /* 05 Magnetic buttons */
+  /* 05 Magnetic buttons: rAF follow on the independent translate property, so the site's own
+     transition list is never overwritten. */
   function magnetic(el) {
     if (!mqFine.matches || reduced() || !mark(el, 'mag')) return;
     el.classList.add('um-magnetic');
     var strength = parseFloat(el.getAttribute('data-magnetic')) || 0.3, max = 10;
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    function tick() {
+      var k = (tx === 0 && ty === 0) ? 0.12 : 0.22;
+      cx += (tx - cx) * k; cy += (ty - cy) * k;
+      if (Math.abs(tx - cx) < 0.05 && Math.abs(ty - cy) < 0.05) { cx = tx; cy = ty; raf = 0; }
+      el.style.translate = (cx === 0 && cy === 0) ? '' : cx.toFixed(2) + 'px ' + cy.toFixed(2) + 'px';
+      if (raf) raf = requestAnimationFrame(tick);
+    }
+    function go() { if (!raf) raf = requestAnimationFrame(tick); }
     el.addEventListener('pointermove', function (e) {
       var r = el.getBoundingClientRect();
-      var dx = (e.clientX - (r.left + r.width / 2)) * strength, dy = (e.clientY - (r.top + r.height / 2)) * strength;
-      dx = Math.max(-max, Math.min(max, dx)); dy = Math.max(-max, Math.min(max, dy));
-      el.style.transition = 'translate 180ms ' + EASE + ', scale 160ms ' + EASE;
-      el.style.translate = dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px';
+      tx = Math.max(-max, Math.min(max, (e.clientX - (r.left + r.width / 2)) * strength));
+      ty = Math.max(-max, Math.min(max, (e.clientY - (r.top + r.height / 2)) * strength));
+      go();
     });
-    el.addEventListener('pointerleave', function () {
-      el.style.transition = 'translate 600ms cubic-bezier(0.34, 1.56, 0.64, 1), scale 160ms ' + EASE;
-      el.style.translate = '0px 0px';
-    });
+    el.addEventListener('pointerleave', function () { tx = 0; ty = 0; go(); });
   }
 
   /* 06 Mouse spotlight */
@@ -315,23 +349,19 @@
     }
   }
 
-  /* 08 Expanding buttons: auto width on label change */
+  /* 08 Expanding buttons: auto width on label change (WAAPI, leaves site transitions alone) */
   function autowidth(el) {
     if (!mark(el, 'aw')) return;
     el.classList.add('um-autowidth');
-    var last = el.getBoundingClientRect().width, busy = false;
+    var last = el.getBoundingClientRect().width, a = null;
     new MutationObserver(function () {
-      if (busy || reduced()) { last = el.getBoundingClientRect().width; return; }
-      busy = true;
-      el.style.transition = 'none'; el.style.width = '';
+      var from = a ? el.getBoundingClientRect().width : last;
+      if (a) { a.cancel(); a = null; }
       var next = el.getBoundingClientRect().width;
-      if (Math.abs(next - last) < 1) { busy = false; el.style.transition = ''; return; }
-      el.style.width = last + 'px';
-      el.getBoundingClientRect();
-      el.style.transition = '';
-      el.style.width = next + 'px';
       last = next;
-      setTimeout(function () { el.style.width = ''; busy = false; }, 300);
+      if (reduced() || Math.abs(next - from) < 1) return;
+      a = anim(el, [{ width: from + 'px' }, { width: next + 'px' }], { duration: 260 });
+      if (a) a.onfinish = function () { a = null; };
     }).observe(el, { childList: true, characterData: true, subtree: true });
   }
 

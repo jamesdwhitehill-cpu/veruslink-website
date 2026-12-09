@@ -2,7 +2,7 @@
    Uses independent transform properties (scale, translate) so it never
    overwrites a site's own transform-based hover effects. */
 
-:root {
+:where(:root) {
   --um-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --um-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --um-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -16,12 +16,8 @@
   --um-radius: 12px;
 }
 
-/* 01 Button press */
-.um-press {
-  transition: scale 160ms var(--um-ease-out);
-  -webkit-tap-highlight-color: transparent;
-}
-.um-press:active:not(:disabled):not([aria-disabled="true"]) { scale: 0.97; }
+/* 01 Button press: animated by JS (WAAPI) so site transitions are untouched */
+.um-press { -webkit-tap-highlight-color: transparent; }
 
 /* 02 Tab indicator */
 .um-tabs { position: relative; isolation: isolate; }
@@ -50,7 +46,6 @@ details.um-details[open]:not(.um-closing) > summary .um-chev,
 [data-expand-card]:not([data-open="true"]) [data-expand-body] { height: 0; }
 
 /* 05 Magnetic buttons: translate is set inline by JS */
-.um-magnetic { will-change: translate; }
 
 /* 06 Mouse spotlight */
 .um-spot-host { isolation: isolate; }
@@ -87,7 +82,7 @@ details.um-details[open]:not(.um-closing) > summary .um-chev,
 .um-xbtn:hover > .um-xbtn-label, .um-xbtn:focus-visible > .um-xbtn-label, .um-xbtn[data-open="true"] > .um-xbtn-label {
   grid-template-columns: 1fr; opacity: 1; margin-left: 0.5em;
 }
-.um-autowidth { transition: width 260ms var(--um-ease-out); white-space: nowrap; overflow: hidden; }
+.um-autowidth { white-space: nowrap; overflow: hidden; }
 
 /* 11 Drag and drop */
 [data-sortable] > * { touch-action: pan-y; }
@@ -125,7 +120,6 @@ details.um-details[open]:not(.um-closing) > summary .um-chev,
 .um-toast-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--um-toast-accent); transform-origin: 0 50%; }
 
 @media (prefers-reduced-motion: reduce) {
-  .um-press:active { scale: 1; }
   .um-tabs > .um-ind, [data-morph] > [data-morph-state], .um-burger > i, .um-xbtn > .um-xbtn-label,
-  .um-autowidth, .um-toast, .um-dragging, .um-drop { transition-duration: 1ms !important; }
+  .um-toast, .um-dragging, .um-drop { transition-duration: 1ms !important; }
 }
