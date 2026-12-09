@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI operations for law firms, associations and recruiters | VerusLink</title>
-<meta name="description" content="We take one job off your desk and run it, with a person checking the work. For law firms, associations and recruitment firms. Tell us where it hurts in three taps.">
+<title>Stop losing enquiries to slow replies | VerusLink, Sydney</title>
+<meta name="description" content="New enquiries answered in minutes, intake collected and follow-ups chased for law firms, associations and recruiters in Sydney. You approve every reply.">
 <link rel="canonical" href="https://www.veruslink.au/">
 <meta property="og:url" content="https://www.veruslink.au/">
 <meta property="og:image" content="https://www.veruslink.au/assets/james-headshot.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI operations for law firms, associations and recruiters | VerusLink">
+<meta property="og:title" content="Stop losing enquiries to slow replies | VerusLink, Sydney">
 <meta property="og:site_name" content="VerusLink">
-<meta property="og:description" content="We take one job off your desk and run it, with a person checking the work. For law firms, associations and recruitment firms. Tell us where it hurts in three taps.">
+<meta property="og:description" content="New enquiries answered in minutes, intake collected and follow-ups chased for law firms, associations and recruiters in Sydney. You approve every reply.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
@@ -719,12 +719,12 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="kicker rv">
-      <span class="micro">Practical AI workflows, installed and run for you</span>
+      <span class="micro">For owner-led firms in Sydney</span>
       <span class="micro">Sydney, Australia</span>
     </div>
-    <h1 class="rv d1">Enquiries answered.<br>Intake done.<br><span class="accent">Follow-ups handled.</span></h1>
+    <h1 class="rv d1">Stop losing work while you&rsquo;re busy <span class="accent">doing the work.</span></h1>
     <div class="hero-sub">
-      <p class="rv d2">For firms and member organisations. <strong>We take one job off your desk. You get the result.</strong></p>
+      <p class="rv d2">New enquiries answered within minutes, intake collected, follow-ups chased, so nothing goes cold while you&rsquo;re in court, with members or with clients. <strong>You approve every reply.</strong></p>
       <div class="hero-cta rv d3">
         <div class="hero-btns">
           <a class="btn big" href="#start">Tell us where it hurts</a>
@@ -739,6 +739,69 @@
     </div>
   </div>
 </section>
+
+<section class="roi-band" id="roi-section">
+  <div class="wrap">
+    <div class="roi rv" id="roi">
+      <p class="roi__eyebrow">The maths</p>
+      <h2 class="roi__title">What&rsquo;s all that admin really costing you?</h2>
+      <p class="roi__sub">Slide the two below. It&rsquo;s your own numbers, your own money, and there&rsquo;s no email to hand over.</p>
+      <p class="roi__why">Costs are up and payroll costs more this year. Every hour you buy back goes straight to margin.</p>
+      <div class="roi__card">
+        <div class="roi__grid">
+          <div class="field">
+            <label for="roiRate">What&rsquo;s an hour of your time worth?</label>
+            <div class="hint">A rough number&rsquo;s fine.</div>
+            <div class="val">$<span id="roiRateOut">150</span> <small style="font-size:14px;color:#5A6470;font-weight:600;">/ hour</small></div>
+            <input type="range" id="roiRate" min="50" max="500" step="10" value="150">
+          </div>
+          <div class="field">
+            <label for="roiHours">Hours a week lost to admin you hate</label>
+            <div class="hint">The repeat work, not the real job.</div>
+            <div class="val"><span id="roiHoursOut">6</span> <small style="font-size:14px;color:#5A6470;font-weight:600;">hrs / week</small></div>
+            <input type="range" id="roiHours" min="1" max="30" step="1" value="6">
+          </div>
+        </div>
+        <div class="result">
+          <p class="result__lead">Here&rsquo;s what that admin&rsquo;s costing you</p>
+          <p class="result__big"><em id="roiMonthly">$3,900</em> a month</p>
+          <p class="result__year"><span id="roiAnnual">$46,800</span> a year, gone on work you didn&rsquo;t start the business to do.</p>
+          <div class="compare" id="roiCompare"></div>
+          <a class="cta" href="#start" id="roiCta">Tell us where it hurts</a>
+          <p class="footnote">These are your own figures, not a promise. Once we&rsquo;re working together we measure the real before and after, and I only take it on if the numbers genuinely make sense for you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var ADMIN_COST_THRESHOLD=2000;
+  var rate=document.getElementById('roiRate'),hours=document.getElementById('roiHours');
+  var rateOut=document.getElementById('roiRateOut'),hoursOut=document.getElementById('roiHoursOut');
+  var monthlyEl=document.getElementById('roiMonthly'),annualEl=document.getElementById('roiAnnual'),compare=document.getElementById('roiCompare');
+  function money(n){return '$'+Math.round(n).toLocaleString('en-AU');}
+  function fill(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.backgroundSize=p+'% 100%';}
+  function update(){
+    var r=+rate.value,h=+hours.value;
+    rateOut.textContent=r.toLocaleString('en-AU');hoursOut.textContent=h;fill(rate);fill(hours);
+    var weekly=r*h,monthly=weekly*52/12,annual=weekly*52;
+    monthlyEl.textContent=money(Math.round(monthly/50)*50);
+    annualEl.textContent=money(Math.round(annual/100)*100);
+    var html='';
+    if(monthly>ADMIN_COST_THRESHOLD*1.15){
+      html=`<p>That’s real money leaving every month. Worth a proper look.</p>`;
+    }else if(monthly>=ADMIN_COST_THRESHOLD*0.85){
+      html=`<p>Worth knowing exactly where those hours go.</p>`;
+    }else{
+      html=`<p>Smaller leak, but still yours to fix. Tell us where it hurts and I&rsquo;ll show you where.</p>`;
+    }
+    compare.innerHTML=html;
+  }
+  rate.addEventListener('input',update);hours.addEventListener('input',update);update();
+})();
+</script>
 
 <section id="start">
   <div class="wrap fn-grid">
@@ -827,8 +890,8 @@
     <div class="sys-list">
       <div class="sys-card rv">
         <div class="sys-copy">
-          <span class="sys-tag">01 / Friction-free client intake</span>
-          <h3>The Intake Engine</h3>
+          <span class="sys-tag">01 / The Intake Engine</span>
+          <h3>Matters ready to open</h3>
           <p>The right documents, answers and approvals collected before your team chases anything.</p>
           <p class="sys-human"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.2 2.2 4.6-4.9" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>You open the matter. It&rsquo;s ready when you do.</p>
         </div>
@@ -842,8 +905,8 @@
       </div>
       <div class="sys-card rv">
         <div class="sys-copy">
-          <span class="sys-tag">02 / Never miss a follow-up</span>
-          <h3>The Chase System</h3>
+          <span class="sys-tag">02 / The Chase System</span>
+          <h3>Get paid without chasing</h3>
           <p>Lead and invoice follow-up that keeps moving until a human needs to step in.</p>
           <p class="sys-human"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.2 2.2 4.6-4.9" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>You approve every send. Always.</p>
         </div>
@@ -855,77 +918,14 @@
         </div>
       </div>
     </div>
-    <p class="job-more rv"><a class="tlink" href="/how-it-works">See all five systems &rarr;</a></p>
+    <p class="job-more rv"><a class="tlink" href="/how-it-works">See every job we can take off your desk &rarr;</a></p>
   </div>
 </section>
-
-<section class="roi-band" id="roi-section">
-  <div class="wrap">
-    <div class="roi rv" id="roi">
-      <p class="roi__eyebrow">The maths</p>
-      <h2 class="roi__title">What&rsquo;s all that admin really costing you?</h2>
-      <p class="roi__sub">Slide the two below. It&rsquo;s your own numbers, your own money, and there&rsquo;s no email to hand over.</p>
-      <p class="roi__why">Costs are up and payroll costs more this year. Every hour you buy back goes straight to margin.</p>
-      <div class="roi__card">
-        <div class="roi__grid">
-          <div class="field">
-            <label for="roiRate">What&rsquo;s an hour of your time worth?</label>
-            <div class="hint">A rough number&rsquo;s fine.</div>
-            <div class="val">$<span id="roiRateOut">150</span> <small style="font-size:14px;color:#5A6470;font-weight:600;">/ hour</small></div>
-            <input type="range" id="roiRate" min="50" max="500" step="10" value="150">
-          </div>
-          <div class="field">
-            <label for="roiHours">Hours a week lost to admin you hate</label>
-            <div class="hint">The repeat work, not the real job.</div>
-            <div class="val"><span id="roiHoursOut">6</span> <small style="font-size:14px;color:#5A6470;font-weight:600;">hrs / week</small></div>
-            <input type="range" id="roiHours" min="1" max="30" step="1" value="6">
-          </div>
-        </div>
-        <div class="result">
-          <p class="result__lead">Here&rsquo;s what that admin&rsquo;s costing you</p>
-          <p class="result__big"><em id="roiMonthly">$3,900</em> a month</p>
-          <p class="result__year"><span id="roiAnnual">$46,800</span> a year, gone on work you didn&rsquo;t start the business to do.</p>
-          <div class="compare" id="roiCompare"></div>
-          <a class="cta" href="#start" id="roiCta">Tell us where it hurts</a>
-          <p class="footnote">These are your own figures, not a promise. Once we&rsquo;re working together we measure the real before and after, and I only take it on if the numbers genuinely make sense for you.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<script>
-(function(){
-  var ADMIN_COST_THRESHOLD=2000;
-  var rate=document.getElementById('roiRate'),hours=document.getElementById('roiHours');
-  var rateOut=document.getElementById('roiRateOut'),hoursOut=document.getElementById('roiHoursOut');
-  var monthlyEl=document.getElementById('roiMonthly'),annualEl=document.getElementById('roiAnnual'),compare=document.getElementById('roiCompare');
-  function money(n){return '$'+Math.round(n).toLocaleString('en-AU');}
-  function fill(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.backgroundSize=p+'% 100%';}
-  function update(){
-    var r=+rate.value,h=+hours.value;
-    rateOut.textContent=r.toLocaleString('en-AU');hoursOut.textContent=h;fill(rate);fill(hours);
-    var weekly=r*h,monthly=weekly*52/12,annual=weekly*52;
-    monthlyEl.textContent=money(Math.round(monthly/50)*50);
-    annualEl.textContent=money(Math.round(annual/100)*100);
-    var html='';
-    if(monthly>ADMIN_COST_THRESHOLD*1.15){
-      html=`<p>That’s real money leaving every month. Worth a proper look.</p>`;
-    }else if(monthly>=ADMIN_COST_THRESHOLD*0.85){
-      html=`<p>Worth knowing exactly where those hours go.</p>`;
-    }else{
-      html=`<p>Smaller leak, but still yours to fix. Tell us where it hurts and I&rsquo;ll show you where.</p>`;
-    }
-    compare.innerHTML=html;
-  }
-  rate.addEventListener('input',update);hours.addEventListener('input',update);update();
-})();
-</script>
 
 <section id="founder">
   <div class="wrap">
     <div class="sect-head">
-      <h2 class="rv">Meet the<br>founder.</h2>
+      <h2 class="rv">Who you&rsquo;ll<br>deal with.</h2>
       <span class="micro rv idx">03 / Who You Get</span>
     </div>
     <div class="founder-grid">
@@ -936,9 +936,8 @@
       <div class="founder-copy">
         <h3 class="rv">James Whitehill</h3>
         <div class="role rv">AI Concierge &middot; Chief Connector &middot; VerusLink</div>
-        <p class="rv d1">I spent years producing films before I built VerusLink. Producing teaches you one thing: ideas are cheap, shipping is everything. So I don&rsquo;t sell strategy. I build systems.</p>
+        <p class="rv d1">You talk to the person who builds the thing. When something breaks, you don&rsquo;t raise a ticket. You message me.</p>
         <p class="rv d2">Every system on this page was built for my own business first. <strong>They&rsquo;re running in production today.</strong> The Receipts Engine logs my expenses. The Morning Brief lands before my first coffee.</p>
-        <p class="rv d3">VerusLink is a one-person operation by design. You talk to the person who builds the thing. When something breaks, you don&rsquo;t raise a ticket. You message me.</p>
       </div>
     </div>
     <aside class="giving">
