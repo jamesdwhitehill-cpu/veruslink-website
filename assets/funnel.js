@@ -7,12 +7,13 @@
   var state={need:'',goal:''}, labels={}, current=1;
 
   function go(n,focus){
-    current=n;
+    var prev=current; current=n;
     steps.forEach(function(s){s.classList.toggle('is-active',+s.dataset.step===n);});
     bars.forEach(function(b,i){b.classList.toggle('on',i<Math.min(n,3));});
     top.style.visibility=n===4?'hidden':'visible';
     back.hidden=n===1||n===4;
     count.textContent='Step '+Math.min(n,3)+' of 3';
+    if(prev!==n&&window.UIMotion){var act=card.querySelector('.fn-step.is-active'); if(act) window.UIMotion.slideIn(act,n>prev?1:-1);}
     if(focus!==false){var q=card.querySelector('.fn-step.is-active .fn-q'); if(q) q.focus({preventScroll:true});}
   }
 

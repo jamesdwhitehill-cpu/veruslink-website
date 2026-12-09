@@ -1,0 +1,131 @@
+/* ui-motion.css: shared interaction motion. Pairs with ui-motion.js.
+   Uses independent transform properties (scale, translate) so it never
+   overwrites a site's own transform-based hover effects. */
+
+:root {
+  --um-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --um-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --um-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --um-spot: rgba(255, 255, 255, 0.10);
+  --um-spot-size: 280px;
+  --um-ind-bg: currentColor;
+  --um-ind-pill: rgba(127, 127, 127, 0.16);
+  --um-toast-bg: #15151a;
+  --um-toast-fg: #fff;
+  --um-toast-accent: #a855f7;
+  --um-radius: 12px;
+}
+
+/* 01 Button press */
+.um-press {
+  transition: scale 160ms var(--um-ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.um-press:active:not(:disabled):not([aria-disabled="true"]) { scale: 0.97; }
+
+/* 02 Tab indicator */
+.um-tabs { position: relative; isolation: isolate; }
+.um-tabs > .um-ind {
+  position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none;
+  transform-origin: 0 0;
+  transition: translate 320ms var(--um-ease-out), width 320ms var(--um-ease-out),
+              height 320ms var(--um-ease-out), opacity 200ms ease;
+}
+.um-tabs[data-um-ind="line"] > .um-ind { height: 2px; background: var(--um-ind-bg); border-radius: 2px; z-index: 1; }
+.um-tabs[data-um-ind="pill"] > .um-ind { background: var(--um-ind-pill); border-radius: 999px; }
+.um-tabs.um-ind-init > .um-ind { transition: none; }
+
+/* 03 Number counter */
+.um-count { font-variant-numeric: tabular-nums; }
+
+/* 04 Expanding cards */
+.um-expanding { overflow: hidden; }
+details.um-details > summary { cursor: pointer; }
+details.um-details > summary .um-chev, [data-expand-card] .um-chev {
+  display: inline-block; transition: rotate 300ms var(--um-ease-out);
+}
+details.um-details[open]:not(.um-closing) > summary .um-chev,
+[data-expand-card][data-open="true"] .um-chev { rotate: 180deg; }
+[data-expand-card] [data-expand-body] { overflow: hidden; }
+[data-expand-card]:not([data-open="true"]) [data-expand-body] { height: 0; }
+
+/* 05 Magnetic buttons: translate is set inline by JS */
+.um-magnetic { will-change: translate; }
+
+/* 06 Mouse spotlight */
+.um-spot-host { isolation: isolate; }
+.um-spot {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: radial-gradient(var(--um-spot-size) circle at var(--um-mx, 50%) var(--um-my, 50%),
+              var(--um-spot), transparent 70%);
+  opacity: 0; transition: opacity 300ms ease;
+}
+.um-spot-host:hover > .um-spot { opacity: 1; }
+
+/* 07 Icon morphing */
+[data-morph] { display: inline-grid; place-items: center; }
+[data-morph] > [data-morph-state] {
+  grid-area: 1 / 1; transition: opacity 220ms var(--um-ease-out), scale 220ms var(--um-ease-out), filter 220ms var(--um-ease-out);
+}
+[data-morph] > [data-morph-state]:not(.um-on) { opacity: 0; scale: 0.5; filter: blur(4px); pointer-events: none; }
+.um-burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 22px; height: 22px; }
+.um-burger > i {
+  display: block; height: 2px; width: 100%; background: currentColor; border-radius: 2px;
+  transition: translate 300ms var(--um-ease-out), rotate 300ms var(--um-ease-out), opacity 200ms ease, scale 200ms ease;
+}
+[aria-expanded="true"] .um-burger > i:nth-child(1) { translate: 0 7px; rotate: 45deg; }
+[aria-expanded="true"] .um-burger > i:nth-child(2) { opacity: 0; scale: 0.2 1; }
+[aria-expanded="true"] .um-burger > i:nth-child(3) { translate: 0 -7px; rotate: -45deg; }
+
+/* 08 Expanding buttons */
+.um-xbtn { display: inline-flex; align-items: center; }
+.um-xbtn > .um-xbtn-label {
+  display: grid; grid-template-columns: 0fr; opacity: 0;
+  transition: grid-template-columns 280ms var(--um-ease-out), opacity 200ms ease, margin 280ms var(--um-ease-out);
+}
+.um-xbtn > .um-xbtn-label > span { overflow: hidden; white-space: nowrap; }
+.um-xbtn:hover > .um-xbtn-label, .um-xbtn:focus-visible > .um-xbtn-label, .um-xbtn[data-open="true"] > .um-xbtn-label {
+  grid-template-columns: 1fr; opacity: 1; margin-left: 0.5em;
+}
+.um-autowidth { transition: width 260ms var(--um-ease-out); white-space: nowrap; overflow: hidden; }
+
+/* 11 Drag and drop */
+[data-sortable] > * { touch-action: pan-y; }
+[data-sortable] [data-drag-handle] { cursor: grab; touch-action: none; }
+[data-sortable]:not(:has([data-drag-handle])) > * { cursor: grab; }
+.um-dragging {
+  position: relative; z-index: 50; cursor: grabbing !important;
+  scale: 1.02; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  transition: scale 180ms var(--um-ease-out), box-shadow 180ms var(--um-ease-out);
+}
+.um-drop {
+  transition: scale 200ms var(--um-ease-out), outline-color 200ms ease, background-color 200ms ease;
+  outline: 2px dashed transparent; outline-offset: 4px;
+}
+.um-drop.um-over { scale: 1.015; outline-color: var(--um-toast-accent); }
+
+/* 13 Animated undo */
+.um-toasts {
+  position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: 2147483000;
+  display: flex; flex-direction: column-reverse; gap: 8px; align-items: center; pointer-events: none;
+}
+.um-toast {
+  pointer-events: auto; position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 16px; padding: 12px 14px 12px 18px;
+  background: var(--um-toast-bg); color: var(--um-toast-fg); border-radius: var(--um-radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); font: 500 14px/1.3 system-ui, sans-serif;
+  transition: translate 340ms var(--um-ease-out), opacity 240ms ease, scale 340ms var(--um-ease-out);
+}
+.um-toast[data-state="enter"], .um-toast[data-state="exit"] { translate: 0 16px; opacity: 0; scale: 0.96; }
+.um-toast button {
+  font: inherit; font-weight: 600; color: var(--um-toast-accent); background: none; border: 0;
+  padding: 4px 8px; border-radius: 8px; cursor: pointer;
+}
+.um-toast button:hover { background: rgba(255, 255, 255, 0.08); }
+.um-toast-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--um-toast-accent); transform-origin: 0 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .um-press:active { scale: 1; }
+  .um-tabs > .um-ind, [data-morph] > [data-morph-state], .um-burger > i, .um-xbtn > .um-xbtn-label,
+  .um-autowidth, .um-toast, .um-dragging, .um-drop { transition-duration: 1ms !important; }
+}

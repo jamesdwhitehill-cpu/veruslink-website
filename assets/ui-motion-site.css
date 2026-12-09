@@ -1,0 +1,20 @@
+/* Site theme for ui-motion.css. White paper, ink text, one accent. */
+:root{
+  --um-spot:rgba(45,156,219,.11);
+  --um-spot-size:320px;
+  --um-ind-bg:var(--accent);
+  --um-ind-pill:var(--tint);
+  --um-toast-bg:#111827;
+  --um-toast-fg:#fff;
+  --um-toast-accent:#5BB8EA;
+  --um-radius:0;
+}
+/* FAQ: the kit animates the height, so switch off the site's own block-size transition. */
+.faq-list details.um-details::details-content{transition:none;}
+.faq-list details.um-closing summary .pm{transform:none;}
+/* Copy buttons: icon plus label. */
+.um-copy-ic{display:inline-grid;vertical-align:-3px;width:16px;height:16px;margin-right:8px;}
+.um-copy-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+/* The kit's press transition would replace the site's hover transitions; keep both. */
+.um-press{transition:scale 160ms cubic-bezier(0.23,1,0.32,1),background-color .2s ease,background .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease,box-shadow .2s ease,transform .2s ease;}
+.btn-copy .um-copy-ic{margin-right:8px;}

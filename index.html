@@ -702,6 +702,8 @@
   gtag('js', new Date());
   gtag('config', 'G-L524B34JQF');
 </script>
+<link rel="stylesheet" href="/assets/ui-motion.css">
+<link rel="stylesheet" href="/assets/ui-motion-site.css">
 </head>
 <body>
 
@@ -764,8 +766,8 @@
         </div>
         <div class="result">
           <p class="result__lead">Here&rsquo;s what that admin&rsquo;s costing you</p>
-          <p class="result__big"><em id="roiMonthly">$3,900</em> a month</p>
-          <p class="result__year"><span id="roiAnnual">$46,800</span> a year, gone on work you didn&rsquo;t start the business to do.</p>
+          <p class="result__big"><em id="roiMonthly" data-count-live>$3,900</em> a month</p>
+          <p class="result__year"><span id="roiAnnual" data-count-live>$46,800</span> a year, gone on work you didn&rsquo;t start the business to do.</p>
           <div class="compare" id="roiCompare"></div>
           <a class="cta" href="#start" id="roiCta">Tell us where it hurts</a>
           <p class="footnote">These are your own figures, not a promise. Once we&rsquo;re working together we measure the real before and after, and I only take it on if the numbers genuinely make sense for you.</p>
@@ -1015,5 +1017,7 @@
 
 </script>
 <script src="/assets/funnel.js" defer></script>
+<script src="/assets/ui-motion-config.js" defer></script>
+<script src="/assets/ui-motion.js" defer></script>
 </body>
 </html>
