@@ -499,23 +499,16 @@
   .hero-cta .btn.ghost{background:rgba(255,255,255,.7);}
   .hero-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;}
   @media(max-width:900px){.hero-btns{justify-content:flex-start;}}
-  .hero-live{position:absolute;z-index:2;right:clamp(20px,4vw,56px);top:clamp(150px,19vh,230px);width:300px;height:330px;}
-  .hl-card{position:absolute;width:280px;background:rgba(255,255,255,.96);border:1px solid var(--rule);border-radius:var(--r);
-    box-shadow:var(--e3);padding:14px 16px;font-size:13px;line-height:1.4;animation:hlBob 6s ease-in-out infinite;}
+  /* The cards sit in their own row under the text, so they can never cover the heading or the button. */
+  .hero-live{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:clamp(40px,6vw,64px);margin-top:calc(-1 * clamp(16px,3vw,40px));}
+  .hl-card{position:relative;background:rgba(255,255,255,.96);border:1px solid var(--rule);border-radius:var(--r);
+    box-shadow:var(--e3);padding:14px 16px;font-size:13px;line-height:1.4;}
   .hl-card b{display:block;font-size:14px;margin-bottom:2px;}
   .hl-card small{color:#5A6470;font-size:12.5px;}
   .hl-pill{float:right;margin-left:8px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#E6F7F0;color:#1f8f6c;}
   .hl-pill.wait{background:var(--tint);color:var(--accent);}
-  .hl-card:nth-child(1){top:0;right:0;}
-  .hl-card:nth-child(2){top:112px;right:60px;animation-delay:-2s;}
-  .hl-card:nth-child(3){top:224px;right:8px;animation-delay:-4s;}
-  @keyframes hlBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  @media(max-width:1239px){
-    .hero-live{position:relative;right:auto;top:auto;width:auto;height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:clamp(40px,6vw,64px);margin-top:calc(-1 * clamp(16px,3vw,40px));}
-    .hl-card{position:relative;width:auto;top:auto!important;right:auto!important;animation:none;}
-  }
   @media(max-width:760px){.hero-live{grid-template-columns:1fr;}.hl-card:nth-child(3){display:none;}}
-  @media(prefers-reduced-motion:reduce){.hl-card{animation:none;}.card:hover{transform:none;}}
+  @media(prefers-reduced-motion:reduce){.card:hover{transform:none;}}
 
   /* ---------- problem lead, maths line, giving ---------- */
   .problem-lead{font-size:clamp(18px,2vw,24px);line-height:1.4;max-width:34em;color:rgba(17,24,39,.75);margin-bottom:clamp(8px,2vw,16px);}
